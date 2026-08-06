@@ -1,0 +1,81 @@
+framework:
+  name: HITRUST CSF
+  alignment_status: aligned
+  certification_claim: false
+  note: >
+    Exact HITRUST requirement statement identifiers must be validated
+    against the organization's licensed MyCSF assessment scope.
+
+system:
+  name: HITRUST-Aligned AWS Evidence Repository
+  environment: lab
+  data_classification: Restricted
+  contains_real_phi: false
+
+controls:
+  - control_area: Access Control
+    objective: Prevent unauthorized and public access to protected information
+    status: implemented
+    implementation:
+      - aws_s3_bucket_public_access_block.vault
+      - aws_s3_bucket_policy.vault (DenyInsecureTransport)
+    evidence:
+      - evidence/combined-lab/public-access-block.json
+      - evidence/combined-lab/state.json
+
+  - control_area: Cryptographic Controls
+    objective: Protect sensitive information at rest and in transit
+    status: implemented
+    implementation:
+      - aws_kms_key.evidence
+      - aws_s3_bucket_server_side_encryption_configuration.vault
+      - aws_s3_bucket_policy.vault (DenyInsecureTransport)
+    evidence:
+      - evidence/combined-lab/kms-key.json
+      - evidence/combined-lab/kms-rotation.json
+      - evidence/combined-lab/bucket-encryption.json
+      - evidence/combined-lab/state.json
+
+  - control_area: Audit Logging and Monitoring
+    objective: Record and retain access activity for security review
+    status: not_implemented
+    implementation: []
+    evidence: []
+    note: >
+      No S3 access logging or CloudTrail data event resource exists in
+      terraform/evidence-vault yet. Tracked under Future Improvements
+      in the root README. Do not cite this control area as satisfied
+      until aws_s3_bucket_logging (or equivalent) is added.
+
+  - control_area: Configuration Management
+    objective: Establish and preserve an approved system configuration
+    status: implemented
+    implementation:
+      - Terraform source code (terraform/evidence-vault)
+      - required resource tags (default_tags in main.tf)
+    evidence:
+      - evidence/combined-lab/terraform-version.txt
+      - evidence/combined-lab/commit.txt
+
+  - control_area: Information Integrity
+    objective: Detect unauthorized modification of compliance evidence
+    status: implemented
+    implementation:
+      - SHA-256 manifest generated over each evidence artifact
+      - aws_s3_bucket_object_lock_configuration.vault
+      - aws_s3_bucket_versioning.vault
+    evidence:
+      - evidence/combined-lab/manifest.sha256
+      - evidence/combined-lab/object-lock.json
+      - evidence/combined-lab/versioning.json
+
+  - control_area: Records Protection
+    objective: Retain compliance evidence for an approved period
+    status: implemented
+    implementation:
+      - aws_s3_bucket_object_lock_configuration.vault
+      - aws_s3_bucket_lifecycle_configuration.vault
+    evidence:
+      - evidence/combined-lab/object-lock.json
+      - evidence/combined-lab/lifecycle.json
+      - evidence/combined-lab/state.json
