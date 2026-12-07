@@ -1,19 +1,24 @@
 framework:
-  name: HITRUST CSF
+  name: NIST SP 800-53 Rev. 5 (GovRAMP-aligned)
   alignment_status: aligned
   certification_claim: false
   note: >
-    Exact HITRUST requirement statement identifiers must be validated
-    against the organization's licensed MyCSF assessment scope.
+    Control identifiers below are NIST SP 800-53 Rev. 5 IDs selected for
+    technical alignment with a GovRAMP-style authorization baseline.
+    Exact baseline membership (Low / Moderate / High) and any GovRAMP
+    overlays must be validated against the system's authorization scope.
+    This lab does not claim a GovRAMP authorization or ATO.
 
 system:
-  name: HITRUST-Aligned AWS Evidence Repository
+  name: GovRAMP-Aligned AWS Evidence Repository
   environment: lab
   data_classification: Restricted
   contains_real_phi: false
 
 controls:
   - control_area: Access Control
+    control_ids:
+      - AC-3
     objective: Prevent unauthorized and public access to protected information
     status: implemented
     implementation:
@@ -24,6 +29,9 @@ controls:
       - evidence/combined-lab/state.json
 
   - control_area: Cryptographic Controls
+    control_ids:
+      - SC-28
+      - SC-13
     objective: Protect sensitive information at rest and in transit
     status: implemented
     implementation:
@@ -37,6 +45,10 @@ controls:
       - evidence/combined-lab/state.json
 
   - control_area: Audit Logging and Monitoring
+    control_ids:
+      - AU-2
+      - AU-3
+      - AU-6
     objective: Record and retain access activity for security review
     status: not_implemented
     implementation: []
@@ -48,6 +60,9 @@ controls:
       until aws_s3_bucket_logging (or equivalent) is added.
 
   - control_area: Configuration Management
+    control_ids:
+      - CM-6
+      - CM-2
     objective: Establish and preserve an approved system configuration
     status: implemented
     implementation:
@@ -58,6 +73,9 @@ controls:
       - evidence/combined-lab/commit.txt
 
   - control_area: Information Integrity
+    control_ids:
+      - SI-7
+      - AU-9
     objective: Detect unauthorized modification of compliance evidence
     status: implemented
     implementation:
@@ -70,6 +88,9 @@ controls:
       - evidence/combined-lab/versioning.json
 
   - control_area: Records Protection
+    control_ids:
+      - AU-9
+      - AU-11
     objective: Retain compliance evidence for an approved period
     status: implemented
     implementation:

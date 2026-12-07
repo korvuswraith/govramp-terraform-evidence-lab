@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "Short name used for resource names and tags"
   type        = string
-  default     = "hitrust-evidence-lab"
+  default     = "govramp-evidence-lab"
 }
 
 variable "environment" {

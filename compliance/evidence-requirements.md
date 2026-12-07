@@ -4,8 +4,8 @@
 
 Defines the artifacts that must be captured after every deployment of
 `terraform/evidence-vault` to demonstrate that the control objectives in
-[hitrust-control-map.yaml](hitrust-control-map.yaml) are met at runtime,
-not just declared in source.
+[govramp-nist-control-map.yaml](govramp-nist-control-map.yaml) are met at
+runtime, not just declared in source.
 
 ## Required artifacts
 
@@ -37,7 +37,8 @@ against your own AWS account when you need a fresh set.
 ## Known gap
 
 Audit Logging and Monitoring evidence (S3 access logs / CloudTrail data
-events) is not yet collected because the underlying Terraform resource
-does not exist yet — see the `not_implemented` entry in
-[hitrust-control-map.yaml](hitrust-control-map.yaml) and Future
+events) for AU-2 / AU-3 / AU-6 is not yet collected because the
+underlying Terraform resource does not exist yet — see the
+`not_implemented` entry in
+[govramp-nist-control-map.yaml](govramp-nist-control-map.yaml) and Future
 Improvements in the root README.
