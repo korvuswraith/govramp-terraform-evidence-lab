@@ -1,7 +1,7 @@
 # evidence-vault
 
 Terraform module that provisions an immutable, encrypted S3 vault for
-storing HITRUST-aligned compliance evidence.
+storing GovRAMP / NIST 800-53–aligned compliance evidence.
 
 For what evidence gets captured *into* this vault after deployment, see
 [compliance/evidence-requirements.md](../../compliance/evidence-requirements.md).
@@ -33,7 +33,7 @@ removed by anyone, including the account root user, until it expires.
 | Variable | Default | Notes |
 |---|---|---|
 | `aws_region` | `us-east-1` | |
-| `project_name` | `hitrust-evidence-lab` | Used in resource names and tags |
+| `project_name` | `govramp-evidence-lab` | Used in resource names and tags |
 | `environment` | `lab` | One of `lab`, `development`, `test`, `staging`, `production` |
 | `evidence_bucket_name` | *(required)* | Must be globally unique |
 | `object_lock_retention_days` | `1` | Whole number of days; 1 day is only appropriate for a lab |
@@ -62,6 +62,6 @@ account you deploy into.
 ## Known gap
 
 This module does not yet configure S3 access logging or CloudTrail data
-events, so the "Audit Logging and Monitoring" control area in
-[hitrust-control-map.yaml](../../compliance/hitrust-control-map.yaml) is
-marked `not_implemented`.
+events, so the Audit Logging and Monitoring controls (AU-2 / AU-3 / AU-6)
+in [govramp-nist-control-map.yaml](../../compliance/govramp-nist-control-map.yaml)
+are marked `not_implemented`.

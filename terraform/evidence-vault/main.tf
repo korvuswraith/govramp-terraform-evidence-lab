@@ -17,7 +17,7 @@ provider "aws" {
       Project             = var.project_name
       Environment         = var.environment
       ManagedBy           = "Terraform"
-      ComplianceFramework = "HITRUST-aligned"
+      ComplianceFramework = "GovRAMP-aligned"
       DataClassification  = "Restricted"
       SystemOwner         = "SecurityEngineering"
       EvidenceOwner       = "GRC"
@@ -31,13 +31,13 @@ provider "aws" {
 # ------------------------------------------------------------
 
 resource "aws_kms_key" "evidence" {
-  description             = "KMS key for the HITRUST-aligned evidence vault"
+  description             = "KMS key for the GovRAMP-aligned evidence vault"
   deletion_window_in_days = 7
   enable_key_rotation     = true
 
   tags = {
     Name          = "${var.project_name}-evidence-key"
-    ControlDomain = "CryptographicControls"
+    ControlDomain = "SC-28"
   }
 }
 

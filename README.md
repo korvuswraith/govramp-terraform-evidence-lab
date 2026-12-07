@@ -1,11 +1,11 @@
-# HITRUST Continuous Evidence Vault
+# GovRAMP Continuous Evidence Vault
 
 ## Overview
 
 A small Terraform lab that provisions an immutable, encrypted AWS S3
-vault for storing HITRUST-aligned compliance evidence, plus the
-compliance documentation that maps its resources to control objectives
-and defines what runtime evidence proves those controls hold.
+vault for storing GovRAMP / NIST 800-53–aligned compliance evidence, plus
+the compliance documentation that maps its resources to control
+objectives and defines what runtime evidence proves those controls hold.
 
 ## Why this project exists
 
@@ -38,15 +38,16 @@ AWS CLI capture  ──►  state.json, bucket-encryption.json, kms-key.json,
                    uploaded into the vault it describes
 ```
 
-## HITRUST Controls
+## NIST 800-53 / GovRAMP Controls
 
 Control-to-resource mapping lives in
-[compliance/hitrust-control-map.yaml](compliance/hitrust-control-map.yaml).
-Five control areas are implemented (Access Control, Cryptographic
-Controls, Configuration Management, Information Integrity, Records
-Protection); Audit Logging and Monitoring is an open gap — see Future
-Improvements below. This is a lab demonstrating technical alignment, not
-a HITRUST-validated assessment or certification.
+[compliance/govramp-nist-control-map.yaml](compliance/govramp-nist-control-map.yaml).
+Five control areas are implemented (Access Control / AC-3, Cryptographic
+Controls / SC-28 & SC-13, Configuration Management / CM-6 & CM-2,
+Information Integrity / SI-7 & AU-9, Records Protection / AU-9 & AU-11);
+Audit Logging and Monitoring (AU-2 / AU-3 / AU-6) is an open gap — see
+Future Improvements below. This is a lab demonstrating technical
+alignment, not a GovRAMP authorization or ATO.
 
 ## Project structure
 
@@ -126,4 +127,4 @@ resist modification or deletion for the configured retention window.
   to automate the manual AWS CLI steps in Evidence Collection /
   Verification above (currently empty stubs).
 - Add S3 access logging or CloudTrail data events to close the Audit
-  Logging and Monitoring gap in the control map.
+  Logging and Monitoring (AU-2 / AU-3 / AU-6) gap in the control map.

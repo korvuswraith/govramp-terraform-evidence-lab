@@ -1,8 +1,8 @@
-# HITRUST-Aligned Implementation Statement
+# GovRAMP-Aligned Implementation Statement
 
 ## Control Area
 
-Access Control
+Access Control (AC-3)
 
 ## Control Objective
 
@@ -45,6 +45,7 @@ also be captured on a scheduled basis.
 
 ## Limitation
 
-This laboratory demonstrates technical alignment with relevant HITRUST
-control objectives. It does not represent a HITRUST validated assessment
-or certification.
+This laboratory demonstrates technical alignment with relevant NIST SP
+800-53 Rev. 5 controls in a GovRAMP-style framing. It does not represent
+a GovRAMP authorization, FedRAMP authorization, or Authority to Operate
+(ATO).
