@@ -22,6 +22,9 @@ provider "aws" {
       SystemOwner         = "SecurityEngineering"
       EvidenceOwner       = "GRC"
       ContainsPHI         = "false"
+      # Implemented NIST SP 800-53 IDs only (AU-2/AU-3/AU-6 excluded — logging gap).
+      # Space-separated: AWS tag values disallow commas.
+      NISTControls        = "AC-3 SC-13 SC-28 CM-2 CM-6 SI-7 AU-9 AU-11"
     }
   }
 }
@@ -38,6 +41,7 @@ resource "aws_kms_key" "evidence" {
   tags = {
     Name          = "${var.project_name}-evidence-key"
     ControlDomain = "SC-28"
+    NISTControls  = "SC-13 SC-28"
   }
 }
 
@@ -58,8 +62,9 @@ resource "aws_s3_bucket" "vault" {
   force_destroy       = false
 
   tags = {
-    Name    = var.evidence_bucket_name
-    Purpose = "ImmutableComplianceEvidence"
+    Name         = var.evidence_bucket_name
+    Purpose      = "ImmutableComplianceEvidence"
+    NISTControls = "AC-3 SI-7 AU-9 AU-11"
   }
 }
 

@@ -20,6 +20,24 @@ For what evidence gets captured *into* this vault after deployment, see
 | `data.aws_iam_policy_document.vault` / `aws_s3_bucket_policy.vault` | Denies any access over plaintext HTTP |
 | `aws_s3_bucket_lifecycle_configuration.vault` | Transitions old evidence to STANDARD_IA (30d) then GLACIER (90d) |
 
+## NIST control tags
+
+Resources carry a `NISTControls` tag so control IDs are visible in the AWS
+console and Terraform state, not only in docs. Source of truth for status
+and evidence mapping remains
+[govramp-nist-control-map.yaml](../../compliance/govramp-nist-control-map.yaml).
+
+| Scope | Tag | Value |
+|---|---|---|
+| Provider `default_tags` (all resources) | `NISTControls` | `AC-3 SC-13 SC-28 CM-2 CM-6 SI-7 AU-9 AU-11` |
+| `aws_kms_key.evidence` | `NISTControls` | `SC-13 SC-28` (also `ControlDomain=SC-28`) |
+| `aws_s3_bucket.vault` | `NISTControls` | `AC-3 SI-7 AU-9 AU-11` |
+
+IDs are space-separated because AWS tag values disallow commas.
+
+AU-2 / AU-3 / AU-6 are intentionally omitted from tags while logging remains
+`not_implemented`.
+
 ## Object Lock mode
 
 Retention uses **GOVERNANCE** mode, not COMPLIANCE. That lets an
